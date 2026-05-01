@@ -1,0 +1,36 @@
+# Core
+torch>=2.2.0
+torchvision>=0.17.0
+transformers==4.44.2
+accelerate>=0.29.0
+tokenizers>=0.19.0
+
+# LoRA / Fine-tuning
+peft>=0.11.0
+bitsandbytes>=0.43.0
+datasets>=2.19.0
+trl>=0.8.6
+
+# NLP tasks
+torchtext>=0.17.0
+nltk>=3.8.1
+sacrebleu>=2.4.0
+scikit-learn>=1.4.0
+
+# Tracking
+mlflow>=2.12.0
+wandb>=0.17.0
+
+# Data & Viz
+numpy>=1.26.0
+pandas>=2.2.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+tqdm>=4.66.0
+
+# Config
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+
+# Testing
+pytest>=8.1.0

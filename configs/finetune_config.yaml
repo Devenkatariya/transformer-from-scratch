@@ -1,0 +1,30 @@
+model:
+  base_model: "microsoft/Phi-3-mini-4k-instruct"
+  use_4bit: true
+
+lora:
+  r: 16                  # LoRA rank — controls capacity of adaptation
+  alpha: 32              # LoRA scaling factor (alpha/r = 2.0 is standard)
+  dropout: 0.05
+  target_modules:        # Which weight matrices to adapt
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+training:
+  dataset: "tatsu-lab/alpaca"
+  max_samples: 2000      # Subset for Kaggle
+  max_seq_length: 512
+  batch_size: 4
+  gradient_accumulation: 4   # Effective batch = 4*4 = 16
+  epochs: 3
+  learning_rate: 0.0002
+  warmup_ratio: 0.03
+  seed: 42
+
+evaluation:
+  eval_steps: 100
+  save_steps: 200
