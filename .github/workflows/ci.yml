@@ -13,6 +13,6 @@ jobs:
         with:
           python-version: "3.10"
       - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install peft transformers accelerate datasets tqdm pyyaml scikit-learn pytest mlflow sacrebleu
+      - run: pip install peft transformers accelerate datasets tqdm pyyaml scikit-learn pytest mlflow sacrebleu trl bitsandbytes
       - run: pip install -e .
       - run: pytest tests/ -v --tb=short
